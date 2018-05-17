@@ -1,0 +1,1 @@
+This will be an overview of all the steps I went through to integrate Django, Webpack, and Vue.
