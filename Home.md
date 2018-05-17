@@ -1,1 +1,1 @@
-Welcome to the django-vue-demo wiki!
+This will be a collection of guides and notes for the project.
