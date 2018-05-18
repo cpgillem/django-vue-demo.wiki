@@ -37,7 +37,7 @@ urlpatterns = [
 ## Create a Template and View
 
 ```html
-# demo/templates/index.html
+<!--demo/templates/index.html-->
 
 <!DOCTYPE html>
 <html lang="en">
@@ -69,14 +69,58 @@ urlpatterns = [
 ]
 ```
 
-# Initializing NPM and Frontend
+## Run the Dev Server and Test
+
+```bash
+python manage.py runserver
+```
+
+`http://localhost:8000/`
+
+# Initializing NPM and Installing Webpack
+
+## Initialize and Configure NPM
+
+```bash
+npm init
+```
+
+```json
+private: true
+```
+
+## Create Your Frontend Directory Structure
+
+```
+
+```
+
+## Install Webpack and Webpack CLI
+
+```bash
+npm install --save-dev webpack webpack-cli
+```
+
+## Configure Webpack
+
+```javascript
+var path = require('path');
+var webpack = require('webpack');
+
+module.exports = {
+    context: __dirname,
+    entry: './assets/js/index',
+    mode: 'none',
+    output: {
+        path: path.resolve('./assets/bundles'),
+        filename: '[name]-[hash].js',
+    },
+}
+```
 
 - npm init
 - private setting
 - create directory assets/js
-
-# Installing and configuring webpack
-
 - Install webpack, webpack-cli
 - Webpack config explanation
 - Test js file in assets/js
