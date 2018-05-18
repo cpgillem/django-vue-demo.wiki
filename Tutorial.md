@@ -53,6 +53,8 @@ urlpatterns = [
 ```python
 # demo/views.py
 
+from django.shortcuts import render
+
 def index(request):
     return render(request, 'index.html')
 ```
@@ -60,7 +62,11 @@ def index(request):
 ```python
 # demo/urls.py
 
+from . import views
 
+urlpatterns = [
+    path(r'', views.index, name='index'),
+]
 ```
 
 # Initializing NPM and Frontend
