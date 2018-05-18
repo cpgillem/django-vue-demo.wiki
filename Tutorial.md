@@ -41,3 +41,10 @@ This is an overview of all the steps I went through to integrate Django, Webpack
 
 - clean-webpack-plugin config
 - live reloading?
+
+# Further Reading
+
+- vue-router link
+- vuex link
+- django-rest-auth link
+- token auth tutorial
