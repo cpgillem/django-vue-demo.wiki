@@ -92,7 +92,22 @@ private: true
 ## Create Your Frontend Directory Structure
 
 ```
+[root directory]
++- assets
+   +- js
+   +- bundles
+```
 
+```gitignore
+assets/bundles
+```
+
+### Create a Test Script
+
+```javascript
+// assets/js/index.js
+
+console.log('Packed!');
 ```
 
 ## Install Webpack and Webpack CLI
@@ -118,14 +133,25 @@ module.exports = {
 }
 ```
 
-- npm init
-- private setting
-- create directory assets/js
-- Install webpack, webpack-cli
-- Webpack config explanation
-- Test js file in assets/js
+```bash
+npx webpack
+```
 
 # Installing bundle tracker and django-webpack-loader
+
+## Install and Configure django-webpack-loader
+
+```bash
+pip install django-webpack-loader
+```
+
+```python
+# django_vue/settings.py
+
+STATICFILES_DIRS = (
+    
+)
+```
 
 - Install/config django webpack loader
 - Install/config bundle-tracker for webpack
