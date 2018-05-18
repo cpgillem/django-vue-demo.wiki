@@ -1,14 +1,67 @@
 (In progress)
 
-This is an overview of all the steps I went through to integrate Django, Webpack, and Vue. It is recommended that you use a virtualenv to isolate your python binary and dependencies from other projects, but that is outside the scope of this tutorial. The REST functionality in the app is also omitted since it is out of scope. See [Django REST Framework's](http://www.django-rest-framework.org/) site for more information.
+This is an overview of all the steps I went through to integrate Django, Webpack, and Vue. It is recommended that you use a virtualenv to isolate your python binary and dependencies from other projects, but that is outside the scope of this tutorial. This article will cover the bare essentials you need to hook up the frontend and backend.
 
-# Installing Django and Creating Simple App
+# Setting up the Backend
 
-- Install django
-- Settings
-- Dump the requirements
-- Template that says hello
-- View and urls
+Here, we will create a minimal Django app that consists of a single page. It will be accessed via `http://localhost:8000/`. Assuming you want to create a single page app, this will be the only page you need from Django.
+
+## Install Django
+
+```bash
+pip install Django
+```
+
+## Create a Project and App
+
+```bash
+django-admin startproject django_vue
+cd django_vue
+python manage.py startapp demo
+```
+
+## Configure the URL's
+
+```python
+# django_vue/urls.py
+
+from django.contrib import admin
+from django.urls import include, path
+
+urlpatterns = [
+    path('admin/', admin.site.urls),
+    path('', include('demo.urls')),
+]
+```
+
+## Create a Template and View
+
+```html
+# demo/templates/index.html
+
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <title>Vue Demo</title>
+    </head>
+    <body>
+        Hello, Django
+    </body>
+</html>
+```
+
+```python
+# demo/views.py
+
+def index(request):
+    return render(request, 'index.html')
+```
+
+```python
+# demo/urls.py
+
+
+```
 
 # Initializing NPM and Frontend
 
@@ -39,6 +92,7 @@ This is an overview of all the steps I went through to integrate Django, Webpack
 
 # Bonus
 
+- python pip requirements
 - clean-webpack-plugin config
 - live reloading?
 
@@ -46,5 +100,6 @@ This is an overview of all the steps I went through to integrate Django, Webpack
 
 - vue-router link
 - vuex link
+- [Django REST Framework](http://www.django-rest-framework.org/)
 - django-rest-auth link
 - token auth tutorial
