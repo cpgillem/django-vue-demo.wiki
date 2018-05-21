@@ -397,4 +397,4 @@ The project uses a few more technologies besides those listed in this tutorial. 
 - [`vue-router`](https://router.vuejs.org/en/)
 - [Vuex](https://vuex.vuejs.org/en/intro.html)
 - [Django REST Framework](http://www.django-rest-framework.org/)
-- [django-rest-auth](https://github.com/Tivix/django-rest-auth)
+- [`django-rest-auth`](https://github.com/Tivix/django-rest-auth)
