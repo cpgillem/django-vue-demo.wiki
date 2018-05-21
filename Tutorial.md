@@ -12,7 +12,8 @@ This is an overview of all the steps I went through to integrate Django, Webpack
 - Python 3.6.5
 - Pip (10.0.1 on my machine at time of writing)
 - node.js and npm (node is 10.1.0 on my machine at time of writing)
-- Knowledge of Python and JavaScript
+- Some knowledge of Python and JavaScript
+- General knowledge of the Django framework
 
 # Setting up the Backend
 
@@ -26,11 +27,15 @@ pip install Django
 
 ## Create a Project and App
 
+Run the following commands to start your project and create an app within it.
+
 ```bash
 django-admin startproject django_vue
 cd django_vue
 python manage.py startapp demo
 ```
+
+You will need to add your app to Django's `settings.py` file. Find the `INSTALLED_APPS` array and add `'demo.apps.DemoConfig',`.
 
 ## Configure the URLs
 
@@ -77,11 +82,12 @@ def index(request):
     return render(request, 'index.html')
 ```
 
-Finally, add a URL pattern to direct traffic from the root path to your new view. Make sure this is done in your app's URL module (`demo/urls.py`).
+Finally, add a URL pattern to direct traffic from the root path to your new view. Make sure this is done in your app's URL module (`demo/urls.py`). You may need to create this file.
 
 ```python
 # demo/urls.py
 
+from django.urls import path
 from . import views
 
 urlpatterns = [
@@ -122,7 +128,7 @@ This is to make sure your package won't be accidentally published in the future.
 Create an `assets` directory in your project's root, as well as subdirectories for javascript code and bundled javascript files. In reality, you can put this wherever you want and structure it in any way, but we will stick to this for the tutorial. How you can accomplish alternate configurations will be clear later on.
 
 ```
-[root directory]
+[root directory]a
 +- assets
    +- js
    +- bundles
@@ -152,6 +158,8 @@ npm install --save-dev webpack webpack-cli
 
 Webpack config files are normally pretty daunting, but they contain a lot of important settings. I predict that you will learn quickly what each part part of this file is for, since webpack can perform an exciting number of functions. For more information, look at the [documentation](https://webpack.js.org/concepts/configuration/).
 
+For now, create a new file called `webpack.config.js` in the root of your project:
+
 ```javascript
 var path = require('path');
 var webpack = require('webpack');
@@ -169,7 +177,7 @@ module.exports = {
 
 The important things to note here are the paths. Make sure the `entry` setting points to your `index.js` file, but without the file extension. The output path is the directory you made for bundles earlier. These things can be reconfigured if you want to change the structure of the project.
 
-Run webpack using the `npx` command to create your first bundle.
+Run webpack using the `npx` command to create your first bundle. You can find it in `assets/bundles` when webpack is finished.
 
 ```bash
 npx webpack
@@ -190,6 +198,8 @@ pip install django-webpack-loader
 ```
 
 You will need to add some configuration to your project's `settings.py` file. The most important settings here are `STATICFILES_DIRS` and `WEBPACK_LOADER`. The webpack loader will need to know where to find the bundled javascript files. When Django gathers your static assets, it will include everything in the `assets` directory, including your `bundles` folder. Django will then make a request to `/static/bundles/bundle-[hash].js` when it needs the script.
+
+We won't tell Django where to find the bundle just yet, since I want to introduce the webpack plugin that this depends on. For now, just add some basic settings:
 
 ```python
 # django_vue/settings.py
@@ -212,7 +222,7 @@ WEBPACK_LOADER = {
 
 ## Install and Configure webpack-bundle-tracker
 
-The problem with creating bundles this way is that each file will have a different hash. This is definitely handy for when you do not want your users' browsers to cache an old version of the frontend. However, this is tricky when trying to include it in your Django template.
+The problem with creating bundles this way is that each file will have a different hash. This is definitely handy for when you do not want your users' browsers to cache an old version of the frontend script. However, this is tricky when trying to include it in your Django template.
 
 This is why we will be adding a [plugin](https://github.com/owais/webpack-bundle-tracker) to webpack in order to save the filename of the bundle each time it is created.
 
@@ -281,7 +291,10 @@ Now you can run webpack again and test out your app.
 
 ```bash
 npx webpack
+python manage.py collectstatic
 ```
+
+The `collectstatic` command will copy all of your assets, including your scripts, to a single directory and serve it at the URL you defined in settings. In this case, these assets will be accessed via `/static/`. Open your browser and turn on the developer tools. When you refresh the page, you should see the output of your `index.js` in the console.
 
 # Installing Vue
 
