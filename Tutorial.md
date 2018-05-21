@@ -242,7 +242,7 @@ module.exports = {
 
 Now that we have installed the bundle tracker plugin, we can add the filename to `settings.py`. Django will now look for the correct filename of your bundle every time it changes.
 
-`'webpack_loader'`
+Go to the `INSTALLED_APPS` setting and add `'webpack_loader'` to the array. Now, revisit the `WEBPACK_LOADER` entry and add another setting, `STATS_FILE`. It should look like this:
 
 ```python
 # django_vue/settings.py
@@ -258,6 +258,8 @@ WEBPACK_LOADER = {
 ```
 
 ## Add the Bundled Javascript to Your Template
+
+Now that the webpack loader plugin is installed and configured, Django will know where to find your bundled JavaScript. Add a line at the top to load the plugin, and a line in the body to render the bundle:
 
 ```html
 <!--demo/templates/index.html-->
@@ -275,6 +277,8 @@ WEBPACK_LOADER = {
 </html>
 ```
 
+Now you can run webpack again and test out your app.
+
 ```bash
 npx webpack
 ```
@@ -283,12 +287,16 @@ npx webpack
 
 ## Install vue, vue-loader, and vue-template-compiler
 
+To start out, install `vue` to your dependencies, and add `vue-loader` and `vue-template-compiler` to your dev dependencies.
+
 ```bash
 npm install --save vue
 npm install --save-dev vue-loader vue-template-compiler
 ```
 
 ## Configure Webpack Once Again
+
+Just like we added the bundle tracker plugin to webpack, we need to add the vue loader plugin. Import it at the top of the file, and add an instance to the plugins array, just like before. In addition, webpack will need to know what files to run this plugin on. This is where the `rules` array comes in. Add the module object to the end of your config as shown below.
 
 ```javascript
 // webpack.config.js
@@ -310,9 +318,15 @@ module.exports = {
 }
 ```
 
+The test is a regular expression that directs webpack to all files ending in ".vue". Webpack will run vue-loader on all of these files. Note that vue-template-compiler was installed separately. This is because vue-loader needed it to actually compile Vue files into plain JavaScript.
+
 ## Create Your Vue App
 
+Now it's time to create a simple JavaScript app. All it will do is show some text in the browser, but this time it will make use of a Vue component in order to demonstrate webpack's new ability to compile everything for you.
+
 ### Give Vue a Place to Mount Itself
+
+Our Vue app will mount on a div with ID "app". Add this tag to your template body.
 
 ```html
 <!--demo/templates/index.html-->
@@ -333,6 +347,8 @@ module.exports = {
 
 ### Make a Component
 
+It's finally time to create a Vue component. Sadly, it won't have any functionality, but you can add as much as you want later. For now, add a template tag with a simple message. This will go in your `js` directory, next to `index.js`.
+
 ```html
 // assets/js/App.vue
 
@@ -342,6 +358,8 @@ module.exports = {
 ```
 
 ### Rework Your index.js File
+
+Since `index.js` is the starting point of the app, you'll need to create the Vue app here. Your whole `index.js` should look like this:
 
 ```javascript
 // assets/index.js
@@ -354,7 +372,11 @@ new Vue({
 }).$mount('#app');
 ```
 
+Basically, this means that Vue and your App component will be imported, an instance of a Vue app will be generated, its top-level component is your App component, and it will be mounted on the #app div.
+
 ## Run Webpack and Test
+
+Now, you can run webpack one more time and see your Vue app work in the browser.
 
 ```bash
 npx webpack
@@ -372,8 +394,7 @@ npx webpack
 
 The project uses a few more technologies besides those listed in this tutorial. See their documentation for more information, and refer to my source code for an extra example.
 
-- vue-router link
-- vuex link
+- [`vue-router`](https://router.vuejs.org/en/)
+- [Vuex](https://vuex.vuejs.org/en/intro.html)
 - [Django REST Framework](http://www.django-rest-framework.org/)
-- django-rest-auth link
-- token auth tutorial
+- [django-rest-auth](https://github.com/Tivix/django-rest-auth)
