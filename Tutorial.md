@@ -1,5 +1,3 @@
-(In progress)
-
 This is an overview of all the steps I went through to integrate Django, Webpack, and Vue. It is recommended that you use a virtualenv to isolate your python binary and dependencies from other projects, but that is outside the scope of this tutorial. This article will cover the bare essentials you need to hook up the frontend and backend.
 
 ## Notes
