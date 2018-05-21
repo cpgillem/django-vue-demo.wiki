@@ -291,10 +291,9 @@ Now you can run webpack again and test out your app.
 
 ```bash
 npx webpack
-python manage.py collectstatic
 ```
 
-The `collectstatic` command will copy all of your assets, including your scripts, to a single directory and serve it at the URL you defined in settings. In this case, these assets will be accessed via `/static/`. Open your browser and turn on the developer tools. When you refresh the page, you should see the output of your `index.js` in the console.
+Django will serve your static files, include the scripts, at the URL set in `settings.py`. In this case, these assets will be accessed via `/static/`. Open your browser and turn on the developer tools. When you refresh the page, you should see the output of your `index.js` in the console.
 
 # Installing Vue
 
